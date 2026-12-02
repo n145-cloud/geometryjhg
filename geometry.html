@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Үшбұрыштар әлемі — 7-сынып</title>
+
+<style>
+:root {
+  --bg:#f4f7ff;
+  --surface:#fff;
+  --ink:#17213d;
+  --muted:#697693;
+  --line:#e5eaf5;
+  --blue:#3867f4;
+  --blue-dark:#244bcc;
+  --purple:#8164f5;
+  --green:#16a879;
+  --orange:#f39b42;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{width:min(1180px,calc(100% - 30px));margin:auto}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+.header{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.logo{
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  background:linear-gradient(140deg,var(--blue),var(--purple));
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+}
+.brand small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:4px;
+}
+.nav{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+}
+.nav button{
+  border:0;
+  color:var(--muted);
+  background:transparent;
+  padding:11px 14px;
+  border-radius:12px;
+  font-weight:bold;
+}
+.nav button:hover,.nav button.active{
+  background:#eaf0ff;
+  color:var(--blue);
+}
+main{padding:28px 0 50px}
+.page{display:none}
+.page.active{display:block;animation:appear .25s ease}
+@keyframes appear{
+  from{opacity:.3;transform:translateY(5px)}
+  to{opacity:1;transform:none}
+}
+.heading{margin:5px 0 22px}
+.heading h1,.heading h2{
+  font-size:clamp(26px,4vw,38px);
+  letter-spacing:-1.2px;
+  margin:0 0 9px;
+}
+.heading p{
+  color:var(--muted);
+  line-height:1.7;
+  margin:0;
+}
+.btn{
+  border:0;
+  border-radius:13px;
+  padding:12px 17px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  transition:.2s;
+}
+.btn:hover{
+  background:var(--blue-dark);
+  transform:translateY(-2px);
+}
+.btn.secondary{
+  color:var(--ink);
+  background:white;
+  border:1px solid var(--line);
+}
+.btn.secondary:hover{background:#f2f5ff}
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* БАСТЫ БЕТ */
+
+.hero{
+  padding:36px 0 28px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:25px;
+  align-items:center;
+}
+.tag{
+  display:inline-block;
+  background:#e8efff;
+  color:#3159cb;
+  padding:9px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(35px,5vw,58px);
+  letter-spacing:-2px;
+  line-height:1;
+  margin:18px 0;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{
+  color:var(--muted);
+  line-height:1.8;
+  max-width:570px;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+.hero-art{
+  min-height:260px;
+  border-radius:27px;
+  background:linear-gradient(145deg,#182c68,#3158c9 62%,#5c70dc);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero-art:before,.hero-art:after{
+  content:"";
+  position:absolute;
+  border:1px solid #ffffff25;
+  border-radius:50%;
+}
+.hero-art:before{width:360px;height:360px}
+.hero-art:after{width:260px;height:260px}
+.hero-art svg{
+  width:220px;
+  position:relative;
+  z-index:1;
+}
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+}
+.stat{
+  padding:10px 14px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--muted);
+  font-size:12px;
+}
+.stat strong{
+  display:block;
+  color:var(--ink);
+  font-size:18px;
+}
+
+/* 3D */
+
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);
+  gap:17px;
+}
+.canvas-card{
+  background:#101b3a;
+  border-radius:23px;
+  overflow:hidden;
+  position:relative;
+  min-height:490px;
+}
+#model{
+  width:100%;
+  height:490px;
+  display:block;
+  touch-action:none;
+  cursor:grab;
+}
+#model:active{cursor:grabbing}
+.canvas-label{
+  position:absolute;
+  top:17px;
+  left:17px;
+  color:white;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+  background:#ffffff20;
+  border:1px solid #ffffff30;
+  border-radius:10px;
+  pointer-events:none;
+}
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:23px;
+  padding:23px;
+}
+.panel h2{
+  font-size:20px;
+  margin:0 0 20px;
+}
+.control{margin-bottom:22px}
+.control label{
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  font-size:13px;
+  margin-bottom:10px;
+}
+.control label span{color:var(--blue)}
+input[type=range]{
+  width:100%;
+  accent-color:var(--blue);
+  cursor:pointer;
+}
+.check{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:bold;
+  margin:15px 0;
+}
+.check input{
+  accent-color:var(--blue);
+  width:17px;
+  height:17px;
+}
+.note{
+  padding:14px;
+  background:#edf8ff;
+  color:#35617e;
+  border-radius:14px;
+  font-size:13px;
+  line-height:1.7;
+  margin-top:17px;
+}
+.instructions{
+  margin-top:17px;
+  padding:18px 20px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+/* ОҚЫТУ */
+
+.learn-nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:20px 0;
+  padding:8px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+.learn-nav a{
+  flex:1;
+  min-width:max-content;
+  text-align:center;
+  text-decoration:none;
+  color:var(--muted);
+  padding:12px;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:bold;
+}
+.learn-nav a:hover{
+  background:#eef2ff;
+  color:var(--blue);
+}
+section{
+  padding-top:23px;
+  scroll-margin-top:100px;
+}
+.section-heading{
+  margin:15px 0 20px;
+}
+.section-heading h2{
+  font-size:clamp(25px,3vw,35px);
+  margin:0;
+  letter-spacing:-1px;
+}
+.section-heading p{
+  color:var(--muted);
+  line-height:1.6;
+  margin:8px 0 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.card,.wide{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:21px;
+  padding:22px;
+  box-shadow:0 8px 26px #2b43820b;
+}
+.card h3{margin:10px 0;font-size:19px}
+.card p,.wide p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.75;
+}
+.icon{
+  width:45px;
+  height:45px;
+  border-radius:14px;
+  background:#edf2ff;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+}
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.type{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  border:1px solid var(--line);
+  padding:12px;
+  border-radius:14px;
+  margin-top:11px;
+  background:#fafbff;
+}
+.type svg{
+  width:58px;
+  height:50px;
+  flex-shrink:0;
+}
+.type strong{
+  display:block;
+  font-size:14px;
+  margin-bottom:5px;
+}
+.type span{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+.formula{
+  background:#f0f4ff;
+  border:1px solid #dfe7ff;
+  padding:17px;
+  border-radius:15px;
+  margin:12px 0;
+}
+.formula strong{
+  font-size:24px;
+  color:var(--blue);
+}
+.formula p{margin:6px 0 0}
+
+/* КАЛЬКУЛЯТОР */
+
+.calculator{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.input-group{margin-bottom:15px}
+.input-group label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+.input-group input,.select{
+  width:100%;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fafbff;
+  outline:none;
+}
+.input-group input:focus,.select:focus{
+  border-color:var(--blue);
+}
+.results{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:18px;
+}
+.result{
+  padding:17px;
+  border-radius:15px;
+  background:#f0f4ff;
+}
+.result span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:7px;
+}
+.result strong{
+  font-size:23px;
+  color:var(--blue);
+}
+.error{
+  font-size:13px;
+  color:#d34b4b;
+  margin-top:10px;
+}
+
+/* ТЕСТ */
+
+.quiz-tools{
+  display:flex;
+  align-items:end;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
+}
+.quiz-tools label{
+  font-size:13px;
+  font-weight:bold;
+  display:grid;
+  gap:7px;
+}
+.quiz-tools .select{min-width:150px}
+.progress{
+  height:9px;
+  background:#edf0f7;
+  border-radius:99px;
+  overflow:hidden;
+  margin:15px 0;
+}
+.progress div{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  transition:.3s;
+}
+.question{
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  margin-bottom:13px;
+  background:white;
+}
+.question h3{
+  font-size:15px;
+  line-height:1.6;
+  margin:0 0 14px;
+}
+.option{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 13px;
+  background:#f7f8fc;
+  border-radius:11px;
+  margin-top:8px;
+  cursor:pointer;
+  font-size:14px;
+}
+.option:hover{background:#edf2ff}
+.option input{accent-color:var(--blue)}
+.feedback{
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  border-radius:11px;
+  font-size:13px;
+  line-height:1.6;
+  font-weight:bold;
+}
+.feedback.correct{
+  display:block;
+  background:#e7f8f0;
+  color:#147b53;
+}
+.feedback.wrong{
+  display:block;
+  background:#fff0ed;
+  color:#bb493b;
+}
+.result-text{
+  font-size:21px;
+  color:var(--blue);
+  font-weight:bold;
+  margin-top:20px;
+  line-height:1.6;
+}
+
+footer{
+  text-align:center;
+  border-top:1px solid var(--line);
+  padding:24px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+footer strong{
+  display:inline-block;
+  color:var(--blue);
+  font-size:15px;
+  letter-spacing:1px;
+  margin-bottom:5px;
+}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+}
+@media(max-width:620px){
+  .grid,.split,.calculator{grid-template-columns:1fr}
+  .hero-art{min-height:210px}
+  .header{height:67px}
+  .canvas-card{min-height:360px}
+  #model{height:360px}
+  .card,.wide{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ЖОҒАРҒЫ МӘЗІР -->
+
+<header class="topbar">
+  <div class="shell header">
+
+    <div class="brand">
+      <div class="logo">△</div>
+      <div>
+        ҮШБҰРЫШТАР ӘЛЕМІ
+        <small>7-СЫНЫП · ГЕОМЕТРИЯ</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="active" data-page="home">Басты бет</button>
+      <button data-page="modelPage">3D модель</button>
+      <button data-page="learnPage">Оқыту</button>
+    </nav>
+
+  </div>
+</header>
+
+<main class="shell">
+
+<!-- БАСТЫ БЕТ -->
+
+<div class="page active" id="home">
+
+  <div class="hero">
+
+    <div>
+      <div class="tag">📚 7-СЫНЫП · ГЕОМЕТРИЯ</div>
+
+      <h1>Үшбұрыштар <span>әлеміне</span> қош келдің!</h1>
+
+      <p>
+        Геометрияны қызықты әрі оңай үйрен!
+        Үшбұрыштарды 3D форматта зертте, қабырғаларын өзгерт,
+        формулаларды үйрен және тест тапсырмаларын орында.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn" onclick="showPage('modelPage')">
+          🧊 3D зертхана
+        </button>
+
+        <button class="btn secondary" onclick="showPage('learnPage')">
+          📚 Оқуды бастау
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>3D</strong>Интерактивті модель</div>
+        <div class="stat"><strong>40</strong>Тест сұрағы</div>
+        <div class="stat"><strong>7</strong>Оқу тақырыбы</div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <svg viewBox="0 0 230 200">
+        <polygon points="115,10 12,185 218,185"
+          fill="#ffffff25" stroke="#fff" stroke-width="4"/>
+        <line x1="115" y1="10" x2="115" y2="185"
+          stroke="#48d9ff" stroke-width="3" stroke-dasharray="7 6"/>
+        <circle cx="115" cy="10" r="6" fill="#fff"/>
+        <circle cx="12" cy="185" r="6" fill="#fff"/>
+        <circle cx="218" cy="185" r="6" fill="#fff"/>
+        <text x="127" y="100" fill="white" font-size="16">h</text>
+        <text x="56" y="100" fill="white" font-size="16">a</text>
+        <text x="171" y="100" fill="white" font-size="16">b</text>
+      </svg>
+    </div>
+
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="icon">🧊</div>
+      <h3>3D Геометрия</h3>
+      <p>Үшбұрышты айналдыр, үлкейт, қабырғаларын өзгерт. Биіктік, медиана және биссектрисаны зертте.</p>
+      <button class="btn" onclick="showPage('modelPage')" style="margin-top:15px">Ашу →</button>
+    </article>
+
+    <article class="card">
+      <div class="icon">📖</div>
+      <h3>Оқу бөлімі</h3>
+      <p>Үшбұрыштардың барлық негізгі түрлерін, қасиеттерін және формулаларын оқы.</p>
+      <button class="btn" onclick="showPage('learnPage')" style="margin-top:15px">Ашу →</button>
+    </article>
+
+    <article class="card">
+      <div class="icon">🏆</div>
+      <h3>Білім тесті</h3>
+      <p>40 сұрақтың ішінен 10, 20, 30 немесе 40 сұрақтық тест таңда. Нәтижеңді есепте.</p>
+      <button class="btn" onclick="showPage('learnPage');setTimeout(()=>document.getElementById('quiz').scrollIntoView({behavior:'smooth'}),100)" style="margin-top:15px">Тестке өту →</button>
+    </article>
+
+  </div>
+
+</div>
+
+<!-- ТЕК 3D МОДЕЛЬ БӨЛІМІ -->
+
+<div class="page" id="modelPage">
+
+  <div class="heading">
+    <h1>🧊 Интерактивті 3D үшбұрыш</h1>
+    <p>Модельді айналдыр, қабырғаларын өзгерт және геометриялық кесінділерді көрсет.</p>
+  </div>
+
+  <div class="layout">
+
+    <div class="canvas-card">
+      <div class="canvas-label">INTERACTIVE 3D GEOMETRY</div>
+      <canvas id="model"></canvas>
+    </div>
+
+    <div class="panel">
+
+      <h2>Модельді басқару</h2>
+
+      <div class="control">
+        <label>AB қабырғасы <span id="aValue">5</span></label>
+        <input type="range" id="sideA" min="3" max="9" step=".1" value="5">
+      </div>
+
+      <div class="control">
+        <label>BC қабырғасы <span id="bValue">5</span></label>
+        <input type="range" id="sideB" min="3" max="9" step=".1" value="5">
+      </div>
+
+      <div class="control">
+        <label>AC қабырғасы <span id="cValue">6</span></label>
+        <input type="range" id="sideC" min="3" max="9" step=".1" value="6">
+      </div>
+
+      <hr style="border:0;border-top:1px solid #e5eaf5;margin:22px 0">
+
+      <label class="check">
+        <input type="checkbox" id="showHeight" checked>
+        Биіктікті көрсету
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="showMedian">
+        Медиананы көрсету
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="showBisector">
+        Биссектрисаны көрсету
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="autoRotate">
+        Автоматты айналдыру
+      </label>
+
+      <div class="note" id="info">
+        3D модель дайын. Қабырғаларды өзгертіп көр!
+      </div>
+
+      <button class="btn" id="reset">
+        ↻ Бастапқы күйге қайтару
+      </button>
+
+      <button class="btn secondary" id="rotateReset" style="margin-top:10px">
+        Көріністі қайта орталау
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="instructions">
+    <strong>Басқару:</strong><br>
+    🖱 Тышқанмен сүйре — модельді айналдыр.<br>
+    🖱 Дөңгелек — үлкейту немесе кішірейту.<br>
+    📱 Телефонда саусақпен сүйре — модельді айналдыру.<br>
+    <strong>Ескерту:</strong> 3D модель сыртқы кітапханаларсыз жұмыс істейді.
+  </div>
+
+</div>
+
+<!-- ОҚЫТУ БӨЛІМІ -->
+
+<div class="page" id="learnPage">
+
+  <div class="heading">
+    <h1>📚 Геометрияны үйрену</h1>
+    <p>7-сыныпқа арналған үшбұрыштар тақырыбы бойынша оқу материалы.</p>
+  </div>
+
+  <div class="learn-nav">
+    <a href="#theory">Теория</a>
+    <a href="#types">Үшбұрыш түрлері</a>
+    <a href="#lines">Кесінділер</a>
+    <a href="#formulas">Формулалар</a>
+    <a href="#calculator">Калькулятор</a>
+    <a href="#quiz">Тест</a>
+  </div>
+
+  <!-- ТЕОРИЯ -->
+
+  <section id="theory">
+
+    <div class="section-heading">
+      <h2>Үшбұрыш туралы негізгі түсініктер</h2>
+      <p>Үшбұрыштың элементтері мен анықтамасы.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="icon">🔺</div>
+        <h3>Үшбұрыш дегеніміз не?</h3>
+        <p>
+          Үшбұрыш — бір түзудің бойында жатпайтын үш нүктені
+          қосатын үш кесіндіден құралған геометриялық фигура.
+          Оның үш қабырғасы, үш төбесі және үш бұрышы бар.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📍</div>
+        <h3>Үшбұрыштың төбелері</h3>
+        <p>
+          Үшбұрыштың төбелері A, B, C әріптерімен
+          белгіленеді. Қабырғалары AB, BC, AC деп аталады.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📐</div>
+        <h3>Үшбұрыштың бұрыштары</h3>
+        <p>
+          Үшбұрыштың ішкі бұрыштарының қосындысы әрқашан
+          180°-қа тең.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- ҮШБҰРЫШ ТҮРЛЕРІ -->
+
+  <section id="types">
+
+    <div class="section-heading">
+      <h2>Үшбұрыштардың түрлері</h2>
+      <p>Қабырғалары мен бұрыштарына байланысты жіктеледі.</p>
+    </div>
+
+    <div class="split">
+
+      <div class="wide">
+
+        <h3>Қабырғалары бойынша</h3>
+
+        <div class="type">
+          <svg viewBox="0 0 65 55">
+            <polygon points="32,4 4,49 60,49"
+              fill="#dce7ff" stroke="#3867f4" stroke-width="2.5"/>
+          </svg>
+          <div>
+            <strong>Теңқабырғалы үшбұрыш</strong>
+            <span>Барлық үш қабырғасы тең. Барлық бұрышы 60°.</span>
+          </div>
+        </div>
+
+        <div class="type">
+          <svg viewBox="0 0 65 55">
+            <polygon points="32,4 10,49 54,49"
+              fill="#e6ddff" stroke="#8164f5" stroke-width="2.5"/>
+          </svg>
+          <div>
+            <strong>Теңбүйірлі үшбұрыш</strong>
+            <span>Екі қабырғасы тең, табанындағы бұрыштары тең.</span>
+          </div>
+        </div>
+
+        <div class="type">
+          <svg viewBox="0 0 65 55">
+            <polygon points="10,8 5,49 60,49"
+              fill="#d9f4fa" stroke="#16a9c5" stroke-width="2.5"/>
+          </svg>
+          <div>
+            <strong>Әртүрлі қабырғалы үшбұрыш</strong>
+            <span>Үш қабырғасының ұзындықтары әртүрлі.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="wide">
+
+        <h3>Бұрыштары бойынша</h3>
+
+        <div class="type">
+          <svg viewBox="0 0 65 55">
+            <polygon points="9,8 9,49 58,49"
+              fill="#e0f5e9" stroke="#16a879" stroke-width="2.5"/>
+            <path d="M9 40 L18 40 L18 49"
+              fill="none" stroke="#16a879" stroke-width="2"/>
+          </svg>
+          <div>
+            <strong>Тікбұрышты үшбұрыш</strong>
+            <span>Бір бұрышы 90°-қа тең.</span>
+          </div>
+        </div>
+
+        <div class="type">
+          <svg viewBox="0 0 65 55">
+            <polygon points="32,4 3,49 62,49"
+              fill="#fff0df" stroke="#f39b42" stroke-width="2.5"/>
+          </svg>
+          <div>
+            <strong>Сүйірбұрышты үшбұрыш</strong>
+            <span>Үш бұрышы да 90°-тан кіші.</span>
+          </div>
+        </div>
+
+        <div class="type">
+          <svg viewBox="0 0 65 55">
+            <polygon points="3,49 31,5 61,49"
+              fill="#ffe3e3" stroke="#e56a6a" stroke-width="2.5"/>
+          </svg>
+          <div>
+            <strong>Доғалбұрышты үшбұрыш</strong>
+            <span>Бір бұрышы 90°-тан үлкен.</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- МАҢЫЗДЫ КЕСІНДІЛЕР -->
+
+  <section id="lines">
+
+    <div class="section-heading">
+      <h2>Үшбұрыштың маңызды кесінділері</h2>
+      <p>Биіктік, медиана және биссектриса.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="icon">📍</div>
+        <h3>Биіктік</h3>
+        <p>
+          Үшбұрыштың төбесінен қарсы жатқан қабырғаға
+          немесе оның жалғасына түсірілген перпендикуляр кесінді.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📏</div>
+        <h3>Медиана</h3>
+        <p>
+          Үшбұрыштың төбесін қарсы жатқан қабырғаның
+          ортасымен қосатын кесінді.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📐</div>
+        <h3>Биссектриса</h3>
+        <p>
+          Үшбұрыштың бұрышын тең екі бөлікке бөлетін кесінді.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- ФОРМУЛАЛАР -->
+
+  <section id="formulas">
+
+    <div class="section-heading">
+      <h2>Негізгі формулалар</h2>
+      <p>Есептер шығарғанда осы формулаларды пайдалан.</p>
+    </div>
+
+    <div class="split">
+
+      <div class="wide">
+
+        <h3>Периметр</h3>
+
+        <div class="formula">
+          <strong>P = a + b + c</strong>
+          <p>Үш қабырғаның ұзындықтарының қосындысы.</p>
+        </div>
+
+        <h3>Аудан</h3>
+
+        <div class="formula">
+          <strong>S = (a × h) / 2</strong>
+          <p>Табан мен биіктіктің көбейтіндісінің жартысы.</p>
+        </div>
+
+      </div>
+
+      <div class="wide">
+
+        <h3>Бұрыштар қосындысы</h3>
+
+        <div class="formula">
+          <strong>A + B + C = 180°</strong>
+          <p>Үшбұрыштың ішкі бұрыштарының қосындысы.</p>
+        </div>
+
+        <h3>Үшбұрыш теңсіздігі</h3>
+
+        <div class="formula">
+          <strong>a + b &gt; c</strong>
+          <p>Кез келген екі қабырғаның қосындысы үшінші қабырғадан үлкен.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="wide" style="margin-top:16px">
+      <h3>Үшбұрыштың қасиеттері</h3>
+      <p>1. Үшбұрыштың ішкі бұрыштарының қосындысы 180°.</p>
+      <p>2. Үлкен қабырғаға үлкен бұрыш қарсы жатады.</p>
+      <p>3. Тең қабырғаларға қарсы жатқан бұрыштар тең.</p>
+      <p>4. Сыртқы бұрыш сыбайлас емес екі ішкі бұрыштың қосындысына тең.</p>
+      <p>5. Теңбүйірлі үшбұрыштың табанындағы бұрыштары тең.</p>
+      <p>6. Теңқабырғалы үшбұрыштың әр бұрышы 60°.</p>
+    </div>
+
+  </section>
+
+  <!-- КАЛЬКУЛЯТОР -->
+
+  <section id="calculator">
+
+    <div class="section-heading">
+      <h2>🧮 Үшбұрыш калькуляторы</h2>
+      <p>Қабырғалар мен биіктікті енгізіп, периметр мен ауданды есепте.</p>
+    </div>
+
+    <div class="calculator">
+
+      <div class="wide">
+
+        <h3>Мәліметтерді енгізу</h3>
+
+        <div class="input-group">
+          <label for="calcA">Бірінші қабырға (a)</label>
+          <input type="number" id="calcA" min=".01" step="any" value="5">
+        </div>
+
+        <div class="input-group">
+          <label for="calcB">Екінші қабырға (b)</label>
+          <input type="number" id="calcB" min=".01" step="any" value="5">
+        </div>
+
+        <div class="input-group">
+          <label for="calcC">Үшінші қабырға (c)</label>
+          <input type="number" id="calcC" min=".01" step="any" value="6">
+        </div>
+
+        <div class="input-group">
+          <label for="calcH">Биіктік (h)</label>
+          <input type="number" id="calcH" min="0" step="any" value="4">
+        </div>
+
+        <button class="btn" id="calculate" style="width:100%">
+          Есептеу
+        </button>
+
+        <div class="error" id="calcError"></div>
+
+      </div>
+
+      <div class="wide">
+
+        <h3>Есептеу нәтижесі</h3>
+
+        <div class="results">
+
+          <div class="result">
+            <span>Периметр</span>
+            <strong id="perimeter">16</strong>
+          </div>
+
+          <div class="result">
+            <span>Жарты периметр</span>
+            <strong id="semi">8</strong>
+          </div>
+
+          <div class="result">
+            <span>Аудан (биіктік бойынша)</span>
+            <strong id="area">10</strong>
+          </div>
+
+          <div class="result">
+            <span>Аудан (Герон)</span>
+            <strong id="heron">12</strong>
+          </div>
+
+        </div>
+
+        <div class="note">
+          Герон формуласы:
+          S = √(p(p-a)(p-b)(p-c)).
+          Енгізілген биіктік дұрыс болса, екі аудан нәтижесі сәйкес келеді.
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ТЕСТ -->
+
+  <section id="quiz">
+
+    <div class="section-heading">
+      <h2>🏆 Біліміңді тексер!</h2>
+      <p>40 сұрақтық тест базасынан өзіңе қажетті тест ұзындығын таңда.</p>
+    </div>
+
+    <div class="wide">
+
+      <div class="quiz-tools">
+
+        <label>
+          Сұрақ саны
+          <select class="select" id="questionCount">
+            <option value="10">10 сұрақ</option>
+            <option value="20">20 сұрақ</option>
+            <option value="30">30 сұрақ</option>
+            <option value="40" selected>40 сұрақ</option>
+          </select>
+        </label>
+
+        <button class="btn" id="startQuiz">
+          🔀 Жаңа тест
+        </button>
+
+        <button class="btn secondary" id="checkQuiz" disabled>
+          Жауаптарды тексеру
+        </button>
+
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <strong>Тест барысы</strong>
+        <strong style="color:var(--blue)" id="progressText">0 / 40</strong>
+      </div>
+
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+
+      <div id="quizQuestions"></div>
+
+      <div id="quizResult" class="result-text"></div>
+
+    </div>
+
+  </section>
+
+</div>
+
+</main>
+
+<footer>
+  <strong>АВТОРЛАР</strong><br>
+  ИСАБЕК НҰРАСЫЛ &nbsp; · &nbsp; ТАҒАБАЙ РАМАЗАН<br>
+  N145 МЕКТЕП<br>
+  Үшбұрыштар әлемі · 7-сынып геометриясы · Оқу және зерттеу
+</footer>
+
+<!-- БЕТТЕРДІ АУЫСТЫРУ -->
+
+<script>
+function showPage(id){
+
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.toggle("active",page.id===id);
+  });
+
+  document.querySelectorAll("[data-page]").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===id);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(id==="modelPage"){
+    setTimeout(resizeModel,100);
+  }
+
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showPage(button.dataset.page);
+  });
+});
+</script>
+
+<!-- КАЛЬКУЛЯТОР -->
+
+<script>
+function calculate(){
+
+  const a=Number(document.getElementById("calcA").value);
+  const b=Number(document.getElementById("calcB").value);
+  const c=Number(document.getElementById("calcC").value);
+  const h=Number(document.getElementById("calcH").value);
+
+  const error=document.getElementById("calcError");
+  error.textContent="";
+
+  if(![a,b,c,h].every(Number.isFinite)||a<=0||b<=0||c<=0||h<0){
+    error.textContent="Оң мәндерді енгіз. Биіктік нөл немесе одан үлкен болуы керек.";
+    return;
+  }
+
+  if(a+b<=c||a+c<=b||b+c<=a){
+    error.textContent="Бұл қабырғалардан үшбұрыш құру мүмкін емес!";
+    return;
+  }
+
+  const p=(a+b+c)/2;
+  const sHeight=a*h/2;
+  const sHeron=Math.sqrt(Math.max(0,p*(p-a)*(p-b)*(p-c)));
+
+  document.getElementById("perimeter").textContent=(a+b+c).toFixed(2);
+  document.getElementById("semi").textContent=p.toFixed(2);
+  document.getElementById("area").textContent=sHeight.toFixed(2);
+  document.getElementById("heron").textContent=sHeron.toFixed(2);
+
+}
+
+document.getElementById("calculate").addEventListener("click",calculate);
+calculate();
+</script>
+
+<!-- 40 СҰРАҚТЫҚ ТЕСТ -->
+
+<script>
+const bank=[
+
+["Үшбұрыштың ішкі бұрыштарының қосындысы неше градус?",["90°","180°","270°","360°"],1,"Үшбұрыштың ішкі бұрыштарының қосындысы 180°."],
+
+["Барлық қабырғалары тең үшбұрыш қалай аталады?",["Теңбүйірлі","Теңқабырғалы","Әртүрлі қабырғалы","Доғалбұрышты"],1,"Теңқабырғалы үшбұрыштың үш қабырғасы тең."],
+
+["Теңқабырғалы үшбұрыштың әр бұрышы неше градус?",["30°","45°","60°","90°"],2,"180° : 3 = 60°."],
+
+["Теңбүйірлі үшбұрыштың неше қабырғасы тең?",["Біреуі","Екеуі","Үшеуі","Төртеуі"],1,"Теңбүйірлі үшбұрыштың екі қабырғасы тең."],
+
+["Тікбұрышты үшбұрышта бір бұрыш неше градус?",["45°","60°","90°","180°"],2,"Тік бұрыш 90°-қа тең."],
+
+["Сүйір бұрыштың өлшемі қандай?",["90°-тан кіші","90°-қа тең","90°-тан үлкен","180°-қа тең"],0,"Сүйір бұрыш 0° пен 90° аралығында."],
+
+["Доғал бұрыштың өлшемі қандай?",["90°-тан кіші","90°-қа тең","90°-тан үлкен, 180°-тан кіші","180°-тан үлкен"],2,"Доғал бұрыш 90°-тан үлкен және 180°-тан кіші."],
+
+["Үшбұрыштың периметрі қалай табылады?",["P=a+b+c","P=a×b","P=a×h","P=a-b-c"],0,"Периметр — үш қабырғаның қосындысы."],
+
+["Үшбұрыштың ауданы қалай табылады?",["S=a+b+c","S=a×h/2","S=2(a+b)","S=a×b×c"],1,"Аудан табан мен биіктіктің көбейтіндісінің жартысына тең."],
+
+["Медиана нені қосады?",["Төбені қарсы қабырғаның ортасымен","Екі қабырғаның ұштарын","Екі бұрышты","Қабырғаны бұрышпен"],0,"Медиана төбені қарсы қабырғаның ортасымен қосады."],
+
+["Үшбұрыштың биіктігі қандай кесінді?",["Қабырғаға параллель","Қабырғаға перпендикуляр","Бұрышты екіге бөлетін","Қабырғаның ортасын қосатын"],1,"Биіктік қарсы қабырғаға перпендикуляр түсіріледі."],
+
+["Биссектриса бұрышты қалай бөледі?",["Үш бөлікке","Тең екі бөлікке","Төрт бөлікке","Бөлмейді"],1,"Биссектриса бұрышты тең екі бұрышқа бөледі."],
+
+["Үшбұрыш теңсіздігі бойынша қандай шарт орындалады?",["Екі қабырғаның қосындысы үшіншісінен үлкен","Үш қабырға тең","Екі қабырғаның айырмасы үшіншісінен үлкен","Барлық қабырғалар 1-ге тең"],0,"Кез келген екі қабырғаның қосындысы үшінші қабырғадан үлкен."],
+
+["Үшбұрыштың сыртқы бұрышы неге тең?",["Барлық ішкі бұрыштардың қосындысына","Сыбайлас емес екі ішкі бұрыштың қосындысына","90°-қа","180°-қа"],1,"Сыртқы бұрыш сыбайлас емес екі ішкі бұрыштың қосындысына тең."],
+
+["Екі бұрышы 50° және 60°. Үшінші бұрыш неше градус?",["60°","70°","80°","90°"],1,"180° − 50° − 60° = 70°."],
+
+["Екі бұрышы 40° және 70°. Үшінші бұрышты тап.",["60°","70°","80°","90°"],1,"180° − 40° − 70° = 70°."],
+
+["Үшбұрыштың екі бұрышы 90° және 30° бола ма?",["Иә, үшінші бұрыш 60°","Жоқ, қосындысы артық","Иә, үшінші бұрыш 90°","Жоқ, үшбұрыш болмайды"],0,"180° − 90° − 30° = 60°."],
+
+["Қабырғалары 3, 4, 5 болатын үшбұрыш қандай?",["Тікбұрышты","Доғалбұрышты","Теңқабырғалы","Теңбүйірлі"],0,"3² + 4² = 5², сондықтан тікбұрышты."],
+
+["Қабырғалары 4, 5, 6 болатын үшбұрыштың периметрі қанша?",["10","12","15","20"],2,"4 + 5 + 6 = 15."],
+
+["Табаны 8 см, биіктігі 5 см. Ауданы қанша?",["13 см²","20 см²","40 см²","26 см²"],1,"8 × 5 / 2 = 20 см²."],
+
+["Тікбұрышты үшбұрыштың тік бұрышына қарсы жатқан қабырға қалай аталады?",["Катет","Медиана","Гипотенуза","Биіктік"],2,"Тік бұрышқа қарсы жатқан қабырға гипотенуза деп аталады."],
+
+["Теңбүйірлі үшбұрыштың табанындағы бұрыштары қандай?",["Әртүрлі","Тең","Әрқашан 90°","Әрқашан 60°"],1,"Теңбүйірлі үшбұрыштың табанындағы бұрыштары тең."],
+
+["Үшбұрышта неше доғал бұрыш болуы мүмкін?",["Бірден артық","Ең көбі бір","Үшеу","Ешқашан болмайды"],1,"Екі доғал бұрыштың қосындысы 180°-тан артық."],
+
+["Үшбұрыштың әр ішкі бұрышы қандай мәннен үлкен?",["0°","90°","100°","180°"],0,"Үшбұрыштың ішкі бұрышы 0°-тан үлкен."],
+
+["Қабырғалары 5, 5 және 6 см. Периметрі қанша?",["11 см","15 см","16 см","20 см"],2,"5 + 5 + 6 = 16 см."],
+
+["2, 3 және 6 қабырғаларынан үшбұрыш құруға бола ма?",["Иә","Жоқ","Тек тікбұрышты болса","Тек теңбүйірлі болса"],1,"2 + 3 = 5, ол 6-дан кіші."],
+
+["4, 6 және 8 қабырғаларынан үшбұрыш құруға бола ма?",["Иә","Жоқ","Тек теңқабырғалы болса","Мәлімет жеткіліксіз"],0,"4 + 6 > 8 және қалған теңсіздіктер де орындалады."],
+
+["Сыртқы бұрыш 120° болса, оған сыбайлас ішкі бұрыш неше градус?",["30°","60°","90°","120°"],1,"180° − 120° = 60°."],
+
+["Екі бұрышы 45° және 45°. Үшінші бұрыш қанша?",["45°","60°","90°","100°"],2,"180° − 45° − 45° = 90°."],
+
+["Теңбүйірлі үшбұрыштың тең қабырғалары 7 см, табаны 4 см. Периметрі қанша?",["11 см","14 см","18 см","21 см"],2,"7 + 7 + 4 = 18 см."],
+
+["Бұрыштары 110°, 30° және 40°. Бұл қандай үшбұрыш?",["Сүйірбұрышты","Тікбұрышты","Доғалбұрышты","Теңқабырғалы"],2,"110° бұрышы 90°-тан үлкен."],
+
+["Медиана қарсы жатқан қабырғаны қандай бөліктерге бөледі?",["Тең екі бөлікке","Үш бөлікке","Тең емес екі бөлікке","Бөлмейді"],0,"Медиана қабырғаның ортасына жүргізіледі."],
+
+["Перпендикуляр түзулер арасындағы бұрыш неше градус?",["45°","60°","90°","180°"],2,"Перпендикуляр түзулер 90° бұрыш жасап қиылысады."],
+
+["Биссектриса бұрышты 25° және 25°-қа бөлді. Бұрыш қанша?",["25°","50°","75°","100°"],1,"25° + 25° = 50°."],
+
+["Үш қабырғасы бар фигура қалай аталады?",["Төртбұрыш","Үшбұрыш","Бесбұрыш","Шеңбер"],1,"Үш қабырғасы бар көпбұрыш — үшбұрыш."],
+
+["Үшбұрыштың неше төбесі бар?",["2","3","4","6"],1,"Үшбұрышта үш төбе бар."],
+
+["Үшбұрыштың неше ішкі бұрышы бар?",["1","2","3","4"],2,"Үшбұрышта үш ішкі бұрыш бар."],
+
+["Теңқабырғалы үшбұрыштың периметрі 24 см. Бір қабырғасы қанша?",["6 см","8 см","12 см","18 см"],1,"24 : 3 = 8 см."],
+
+["Табаны 10 см, биіктігі 6 см. Үшбұрыштың ауданы қанша?",["16 см²","30 см²","60 см²","32 см²"],1,"10 × 6 / 2 = 30 см²."],
+
+["Қайсысы үшбұрыштың элементі емес?",["Қабырға","Төбе","Бұрыш","Диаметр"],3,"Диаметр шеңберге қатысты ұғым."]
+
+];
+
+let activeQuestions=[];
+let checked=false;
+
+const questionsEl=document.getElementById("quizQuestions");
+const checkButton=document.getElementById("checkQuiz");
+
+function shuffle(array){
+
+  const copy=[...array];
+
+  for(let i=copy.length-1;i>0;i--){
+
+    const j=Math.floor(Math.random()*(i+1));
+
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+
+  }
+
+  return copy;
+}
+
+function startQuiz(){
+
+  const count=Number(document.getElementById("questionCount").value);
+
+  activeQuestions=shuffle(bank).slice(0,count);
+  checked=false;
+
+  document.getElementById("quizResult").textContent="";
+  checkButton.disabled=false;
+
+  renderQuestions();
+  updateProgress();
+
+}
+
+function renderQuestions(){
+
+  questionsEl.innerHTML="";
+
+  activeQuestions.forEach((q,index)=>{
+
+    const card=document.createElement("div");
+    card.className="question";
+
+    const title=document.createElement("h3");
+    title.textContent=(index+1)+". "+q[0];
+
+    card.appendChild(title);
+
+    q[1].forEach((option,optionIndex)=>{
+
+      const label=document.createElement("label");
+      label.className="option";
+
+      const input=document.createElement("input");
+      input.type="radio";
+      input.name="question-"+index;
+      input.value=optionIndex;
+
+      input.addEventListener("change",updateProgress);
+
+      const text=document.createElement("span");
+      text.textContent=option;
+
+      label.append(input,text);
+      card.appendChild(label);
+
+    });
+
+    const feedback=document.createElement("div");
+    feedback.className="feedback";
+    feedback.id="feedback-"+index;
+
+    card.appendChild(feedback);
+    questionsEl.appendChild(card);
+
+  });
+
+}
+
+function updateProgress(){
+
+  const answered=activeQuestions.filter((_,index)=>{
+
+    return document.querySelector(
+      `input[name="question-${index}"]:checked`
+    );
+
+  }).length;
+
+  document.getElementById("progressText").textContent=
+    answered+" / "+activeQuestions.length;
+
+  document.getElementById("progressBar").style.width=
+    (answered/activeQuestions.length*100)+"%";
+
+}
+
+function checkQuiz(){
+
+  if(checked||!activeQuestions.length)return;
+
+  let score=0;
+  let unanswered=0;
+
+  activeQuestions.forEach((q,index)=>{
+
+    const selected=document.querySelector(
+      `input[name="question-${index}"]:checked`
+    );
+
+    const feedback=document.getElementById("feedback-"+index);
+
+    if(!selected){
+
+      unanswered++;
+
+      feedback.className="feedback wrong";
+      feedback.textContent=
+        "Жауап берілмеген. Дұрыс жауап: "+q[1][q[2]]+". "+q[3];
+
+    }else if(Number(selected.value)===q[2]){
+
+      score++;
+
+      feedback.className="feedback correct";
+      feedback.textContent="✓ Дұрыс! "+q[3];
+
+    }else{
+
+      feedback.className="feedback wrong";
+      feedback.textContent=
+        "✗ Дұрыс жауап: "+q[1][q[2]]+". "+q[3];
+
+    }
+
+  });
+
+  checked=true;
+
+  const total=activeQuestions.length;
+  const percent=Math.round(score/total*100);
+
+  let message;
+
+  if(percent>=90)message="Керемет нәтиже! 🏆";
+  else if(percent>=70)message="Жақсы жұмыс! ⭐";
+  else if(percent>=50)message="Жаман емес! Қайталап оқып көр. 💪";
+  else message="Теорияны қайталап, тағы сынап көр! 📚";
+
+  document.getElementById("quizResult").innerHTML=`
+
+    Нәтиже: ${score} / ${total} · ${percent}%
+
+    <div style="
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:15px;
+      font-size:14px;
+      color:#697693;
+    ">
+
+      <span>✅ Дұрыс: ${score}</span>
+      <span>❌ Қате: ${total-score-unanswered}</span>
+      <span>— Жауапсыз: ${unanswered}</span>
+
+    </div>
+
+    <p style="font-size:15px;color:#697693">${message}</p>
+
+  `;
+
+  checkButton.disabled=true;
+
+  questionsEl.querySelectorAll("input").forEach(input=>{
+    input.disabled=true;
+  });
+
+}
+
+document.getElementById("startQuiz").addEventListener("click",startQuiz);
+checkButton.addEventListener("click",checkQuiz);
+
+startQuiz();
+
+</script>
+
+<!-- 3D МОДЕЛЬ — СЫРТҚЫ КІТАПХАНАСЫЗ -->
+
+<script>
+(() => {
+
+const canvas=document.getElementById("model");
+const ctx=canvas.getContext("2d");
+
+const $=id=>document.getElementById(id);
+const info=$("info");
+
+let W=0,H=0,dpr=1;
+let rotX=-.28,rotY=.55,zoom=1;
+let dragging=false,lastX=0,lastY=0;
+let autoRotate=false,model=null;
+
+if(!ctx){
+  info.textContent="Браузер Canvas мүмкіндігін қолдамайды.";
+  return;
+}
+
+// ӨЛШЕМДЕР
+
+function resizeModel(){
+
+  const rect=canvas.getBoundingClientRect();
+
+  W=Math.max(1,rect.width);
+  H=Math.max(1,rect.height);
+
+  dpr=Math.min(window.devicePixelRatio||1,2);
+
+  canvas.width=Math.round(W*dpr);
+  canvas.height=Math.round(H*dpr);
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  render();
+
+}
+
+window.resizeModel=resizeModel;
+
+// ҮШБҰРЫШ ҚҰРУ
+
+function buildModel(){
+
+  const a=Number($("sideA").value);
+  const b=Number($("sideB").value);
+  const c=Number($("sideC").value);
+
+  $("aValue").textContent=a.toFixed(1);
+  $("bValue").textContent=b.toFixed(1);
+  $("cValue").textContent=c.toFixed(1);
+
+  if(a+b<=c||a+c<=b||b+c<=a){
+
+    model=null;
+
+    info.innerHTML=
+      "<strong style='color:#d34b4b'>Қате!</strong><br>"+
+      "Бұл қабырғалардан үшбұрыш құру мүмкін емес.";
+
+    render();
+    return;
+
+  }
+
+  const x=(a*a+c*c-b*b)/(2*a);
+  const h=Math.sqrt(Math.max(0,c*c-x*x));
+  const d=Math.min(.85,a*.13);
+
+  const A={x:-a/2,y:0,z:d/2};
+  const B={x:a/2,y:0,z:d/2};
+  const C={x:-a/2+x,y:h,z:d/2};
+
+  const back=p=>({
+    x:p.x,y:p.y,z:-d/2
+  });
+
+  model={
+    a,b,c,h,d,
+    A,B,C,
+    A2:back(A),
+    B2:back(B),
+    C2:back(C)
+  };
+
+  info.innerHTML=
+    "<strong>3D модель дайын!</strong><br>"+
+    "AB = "+a.toFixed(1)+"<br>"+
+    "BC = "+b.toFixed(1)+"<br>"+
+    "AC = "+c.toFixed(1)+"<br>"+
+    "Биіктігі = "+h.toFixed(2)+"<br>"+
+    "Периметрі = "+(a+b+c).toFixed(2);
+
+  render();
+
+}
+
+// 3D НҮКТЕНІ ЭКРАНҒА ШЫҒАРУ
+
+function project(p){
+
+  const cy=Math.cos(rotY);
+  const sy=Math.sin(rotY);
+  const cx=Math.cos(rotX);
+  const sx=Math.sin(rotX);
+
+  const x=p.x*cy+p.z*sy;
+  const z=-p.x*sy+p.z*cy;
+
+  const y=p.y*cx-z*sx;
+  const zz=p.y*sx+z*cx;
+
+  const scale=Math.min(
+    W/(model.a+model.d+2),
+    H/(model.h+model.d+2)
+  )*.82*zoom;
+
+  const perspective=18/(18-zz);
+
+  return {
+    x:W/2+x*scale*perspective,
+    y:H/2+12-y*scale*perspective,
+    z:zz
+  };
+
+}
+
+// ЖАЗЫҚТЫҚ
+
+function polygon(points,color){
+
+  const ps=points.map(project);
+
+  ctx.beginPath();
+  ctx.moveTo(ps[0].x,ps[0].y);
+
+  for(let i=1;i<ps.length;i++){
+    ctx.lineTo(ps[i].x,ps[i].y);
+  }
+
+  ctx.closePath();
+  ctx.fillStyle=color;
+  ctx.fill();
+
+  ctx.strokeStyle="rgba(160,218,255,.7)";
+  ctx.lineWidth=1.3;
+  ctx.stroke();
+
+}
+
+// СЫЗЫҚ
+
+function line(points,color,width=3,dash=[]){
+
+  const ps=points.map(project);
+
+  ctx.beginPath();
+  ctx.moveTo(ps[0].x,ps[0].y);
+
+  for(let i=1;i<ps.length;i++){
+    ctx.lineTo(ps[i].x,ps[i].y);
+  }
+
+  ctx.strokeStyle=color;
+  ctx.lineWidth=width;
+  ctx.lineCap="round";
+
+  ctx.setLineDash(dash);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+}
+
+// НҮКТЕ
+
+function point(p,color){
+
+  const q=project(p);
+
+  ctx.beginPath();
+  ctx.arc(q.x,q.y,5,0,Math.PI*2);
+
+  ctx.fillStyle=color;
+  ctx.fill();
+
+  ctx.strokeStyle="#fff";
+  ctx.lineWidth=2;
+  ctx.stroke();
+
+}
+
+// ӘРІПТЕР
+
+function label(t,p){
+
+  const q=project(p);
+
+  ctx.font="bold 15px Arial";
+  ctx.textAlign="center";
+
+  ctx.fillStyle="#fff";
+  ctx.shadowColor="#101b3a";
+  ctx.shadowBlur=5;
+
+  ctx.fillText(t,q.x,q.y-17);
+
+  ctx.shadowBlur=0;
+
+}
+
+// 3D МОДЕЛЬ
+
+function render(){
+
+  if(!ctx||!W||!H)return;
+
+  ctx.clearRect(0,0,W,H);
+
+  ctx.fillStyle="#101b3a";
+  ctx.fillRect(0,0,W,H);
+
+  if(!model){
+
+    ctx.fillStyle="#fff";
+    ctx.font="bold 15px Arial";
+    ctx.textAlign="center";
+
+    ctx.fillText(
+      "Үшбұрыш жасау үшін қабырғаларды өзгертіңіз",
+      W/2,H/2
+    );
+
+    return;
+
+  }
+
+  const {A,B,C,A2,B2,C2,a,b,c}=model;
+
+  const faces=[
+
+    {p:[A2,C2,B2],color:"#263c75"},
+    {p:[A,A2,B2,B],color:"#25429a"},
+    {p:[B,B2,C2,C],color:"#3455b3"},
+    {p:[C,C2,A2,A],color:"#263e85"},
+    {p:[A,B,C],color:"rgba(56,103,244,.9)"}
+
+  ];
+
+  faces.sort((f,g)=>{
+
+    const z1=f.p.reduce((s,p)=>s+project(p).z,0)/f.p.length;
+    const z2=g.p.reduce((s,p)=>s+project(p).z,0)/g.p.length;
+
+    return z1-z2;
+
+  });
+
+  faces.forEach(f=>polygon(f.p,f.color));
+
+  line([A,B,C,A],"#a2e8ff",3.5);
+  line([A2,B2,C2,A2],"#718acb",2);
+
+  line([A,A2],"#a2e8ff",2);
+  line([B,B2],"#a2e8ff",2);
+  line([C,C2],"#a2e8ff",2);
+
+  // БИІКТІК
+
+  if($("showHeight").checked){
+
+    const Hpoint={
+      x:C.x,
+      y:0,
+      z:A.z+.025
+    };
+
+    line([C,Hpoint],"#20e3b2",4,[6,4]);
+    point(Hpoint,"#20e3b2");
+
+  }
+
+  // МЕДИАНА
+
+  if($("showMedian").checked){
+
+    const M={
+      x:(A.x+B.x)/2,
+      y:0,
+      z:A.z+.035
+    };
+
+    line([C,M],"#ffc857",4);
+    point(M,"#ffc857");
+
+  }
+
+  // БИССЕКТРИСА
+
+  if($("showBisector").checked){
+
+    const t=c/(b+c);
+
+    const D={
+      x:A.x+(B.x-A.x)*t,
+      y:0,
+      z:A.z+.045
+    };
+
+    line([C,D],"#ff906e",4);
+    point(D,"#ff906e");
+
+  }
+
+  point(A,"#fff");
+  point(B,"#fff");
+  point(C,"#ffc857");
+
+  label("A",A);
+  label("B",B);
+  label("C",C);
+
+  ctx.fillStyle="rgba(255,255,255,.65)";
+  ctx.font="12px Arial";
+  ctx.textAlign="left";
+
+  ctx.fillText("3D TRIANGLE MODEL",18,H-18);
+
+}
+
+// АНИМАЦИЯ
+
+function animate(){
+
+  if(autoRotate&&!dragging){
+    rotY+=.005;
+    render();
+  }
+
+  requestAnimationFrame(animate);
+
+}
+
+// ТЫШҚАНМЕН БАСҚАРУ
+
+canvas.addEventListener("pointerdown",e=>{
+
+  dragging=true;
+
+  lastX=e.clientX;
+  lastY=e.clientY;
+
+  canvas.setPointerCapture(e.pointerId);
+
+});
+
+canvas.addEventListener("pointermove",e=>{
+
+  if(!dragging)return;
+
+  rotY+=(e.clientX-lastX)*.009;
+  rotX+=(e.clientY-lastY)*.009;
+
+  rotX=Math.max(-1.4,Math.min(1.4,rotX));
+
+  lastX=e.clientX;
+  lastY=e.clientY;
+
+  render();
+
+});
+
+function stopDragging(){
+  dragging=false;
+}
+
+canvas.addEventListener("pointerup",stopDragging);
+canvas.addEventListener("pointercancel",stopDragging);
+canvas.addEventListener("lostpointercapture",stopDragging);
+
+// ҮЛКЕЙТУ ЖӘНЕ КІШІРЕЙТУ
+
+canvas.addEventListener("wheel",e=>{
+
+  e.preventDefault();
+
+  zoom*=e.deltaY<0?1.08:.92;
+
+  zoom=Math.max(.5,Math.min(2.5,zoom));
+
+  render();
+
+},{passive:false});
+
+// ҚАБЫРҒАЛАР
+
+["sideA","sideB","sideC"].forEach(id=>{
+
+  $(id).addEventListener("input",buildModel);
+
+});
+
+// КЕСІНДІЛЕР
+
+["showHeight","showMedian","showBisector"].forEach(id=>{
+
+  $(id).addEventListener("change",render);
+
+});
+
+// АВТОМАТТЫ АЙНАЛДЫРУ
+
+$("autoRotate").addEventListener("change",e=>{
+
+  autoRotate=e.target.checked;
+
+});
+
+// RESET
+
+$("reset").addEventListener("click",()=>{
+
+  $("sideA").value=5;
+  $("sideB").value=5;
+  $("sideC").value=6;
+
+  $("showHeight").checked=true;
+  $("showMedian").checked=false;
+  $("showBisector").checked=false;
+  $("autoRotate").checked=false;
+
+  autoRotate=false;
+
+  rotX=-.28;
+  rotY=.55;
+  zoom=1;
+
+  buildModel();
+
+});
+
+// КӨРІНІСТІ ОРТАЛАУ
+
+$("rotateReset").addEventListener("click",()=>{
+
+  rotX=-.28;
+  rotY=.55;
+  zoom=1;
+
+  render();
+
+});
+
+// ӨЛШЕМІН БАҚЫЛАУ
+
+if("ResizeObserver" in window){
+
+  new ResizeObserver(()=>{
+
+    if(canvas.getBoundingClientRect().width>0){
+      resizeModel();
+    }
+
+  }).observe(canvas.parentElement);
+
+}
+
+window.addEventListener("resize",resizeModel);
+
+// ІСКЕ ҚОСУ
+
+resizeModel();
+buildModel();
+animate();
+
+})();
+</script>
+
+</body>
+</html>
